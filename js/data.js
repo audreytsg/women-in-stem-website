@@ -719,6 +719,7 @@ const WIS_DATA = {
         { name: "Gwendolyn Shin", role: "Director of Development", initials: "G.S." },
         { name: "Lily Zhou", role: "Director of Development", initials: "L.Z." },
         { name: "Mikella Morin", role: "Director of Development", initials: "M.M." },
+        { name: "Natalie Giacomel", role: "Director of Development", initials: "N.G." },
         { name: "Sophia Felesky", role: "Director of Development", initials: "S.F." },
       ],
     },
