@@ -417,6 +417,7 @@ function renderPerson(m, showPhotoPlaceholder) {
       <div class="person-photo">${photoContent}</div>
       <h3>${m.name}</h3>
       <div class="role">${m.role}</div>
+      ${m.major ? `<div class="major">${formatMajor(m.major)}</div>` : ""}
     </div>`;
 }
 
@@ -431,6 +432,11 @@ function renderTeam(showPhotoPlaceholder) {
   }).join("");
 }
 
+/** Keep the year part of a major ("Year 3") on one line */
+function formatMajor(major) {
+  return major.replace(/ · ([^·]+)$/, ' · <span class="nowrap">$1</span>');
+}
+
 /** Compact row for directors (initials avatar until a photo is added) */
 function renderDirector(m) {
   const avatar = m.image
@@ -442,6 +448,7 @@ function renderDirector(m) {
       <div>
         <div class="director-name">${m.name}</div>
         <div class="director-role">${m.role}</div>
+        ${m.major ? `<div class="director-major">${formatMajor(m.major)}</div>` : ""}
       </div>
     </li>`;
 }
