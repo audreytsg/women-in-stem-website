@@ -495,7 +495,7 @@ const WIS_DATA = {
       date: "November 17, 2026",
       isoDate: "2026-11-17",
       category: "Student Life / Wellness",
-      description: null,
+      description: "As the days get shorter and colder, staying motivated throughout a busy semester can feel more challenging than ever. From cozy study sessions to small changes in your daily routine, find simple ways to overcome the winter slump, stay productive, and make the most of the winter months! The blog includes easy and simple tips to stay motivated!",
       status: null,
       url: "https://wisblog.wixsite.com/womeninstemuwo/post/bouncing-back-from-the-brrr",
     },
@@ -634,8 +634,7 @@ const WIS_DATA = {
     ],
   },
 
-  /* Homepage team preview — first N members shown on index.html (full roster stays in team[]) */
-  teamPreviewCount: 5,
+  /* Homepage "Meet the Team" shows the Leadership group (the first group in team[] below) */
 
   /*
    * TEAM — Leadership is shown first. Each portfolio shows its VPs ("members")

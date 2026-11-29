@@ -2,7 +2,13 @@
 
 const NAV_ITEMS = [
   { href: "index.html", label: "Home", id: "home" },
-  { href: "about.html", label: "About", id: "about" },
+  {
+    href: "about.html", label: "About", id: "about",
+    children: [
+      { href: "about.html", label: "About WIS", id: "about" },
+      { href: "team.html", label: "Meet the Team", id: "team" },
+    ],
+  },
   { href: "events.html", label: "Events", id: "events" },
   { href: "resources.html", label: "Resources", id: "resources" },
   { href: "get-involved.html", label: "Get Involved", id: "get-involved" },
@@ -10,9 +16,13 @@ const NAV_ITEMS = [
 ];
 
 const FOOTER_SECONDARY = [
-  { href: "team.html", label: "Team", id: "team" },
   { href: "contact.html", label: "Contact", id: "contact" },
 ];
+
+/** True when the page (or one of its sub-pages) is the active page. */
+function isNavActive(item, activeId) {
+  return item.id === activeId || (item.children || []).some((c) => c.id === activeId);
+}
 
 const PLACEHOLDER_TEXT = "Content coming soon";
 
@@ -109,18 +119,43 @@ function compareByDateAsc(a, b) {
   return getSortDate(a).localeCompare(getSortDate(b));
 }
 
+/** Today's date as YYYY-MM-DD in London, Ontario time. */
+function getTodayIso() {
+  return new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
+}
+
+/*
+ * An event moves to Past events automatically the day after it happens.
+ * Uses endIsoDate if set (for multi-day events), otherwise isoDate.
+ * Events with a rough date ("Beginning of December", "TBD", "tentative"...)
+ * are never moved automatically — move those to events.past in data.js by hand.
+ */
+const APPROXIMATE_DATE = /tbd|tentative|approx|beginning|end of|during|before|after|week of|\//i;
+
+function isEventOver(e) {
+  if (e.status === "past") return true;
+  const day = e.endIsoDate || e.isoDate;
+  if (!day || APPROXIMATE_DATE.test(e.date || "")) return false;
+  return day < getTodayIso();
+}
+
+function getAllScheduledEvents() {
+  const sessions = (WIS_DATA.studySessions || []).map((s) => ({ ...studySessionToEvent(s), status: s.status }));
+  return [...WIS_DATA.events.upcoming, ...sessions];
+}
+
 function getUpcomingEvents() {
-  const sessions = (WIS_DATA.studySessions || [])
-    .filter((session) => session.status !== "past")
-    .map(studySessionToEvent);
-  return [...WIS_DATA.events.upcoming, ...sessions].sort(compareByDateAsc);
+  return getAllScheduledEvents()
+    .filter((e) => !isEventOver(e))
+    .map((e) => ({ ...e, status: e.status === "past" ? null : e.status }))
+    .sort(compareByDateAsc);
 }
 
 function getPastEvents() {
-  const sessions = (WIS_DATA.studySessions || [])
-    .filter((session) => session.status === "past")
-    .map(studySessionToEvent);
-  return [...(WIS_DATA.events.past || []), ...sessions].sort((a, b) => compareByDateAsc(b, a));
+  const finished = getAllScheduledEvents()
+    .filter(isEventOver)
+    .map((e) => ({ ...e, status: null }));
+  return [...(WIS_DATA.events.past || []), ...finished].sort((a, b) => compareByDateAsc(b, a));
 }
 
 function getPostponedEvents() {
@@ -162,13 +197,24 @@ function getAllTeamMembers() {
 function renderHeader(activeId) {
   const { links, site } = WIS_DATA;
   const navLinks = NAV_ITEMS.map((item) => {
-    const cls = item.id === activeId ? "active" : "";
-    return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
+    const cls = isNavActive(item, activeId) ? "active" : "";
+    if (!item.children) return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
+    const sub = item.children.map((c) =>
+      `<a href="${c.href}" class="${c.id === activeId ? "active" : ""}">${c.label}</a>`
+    ).join("");
+    return `
+      <div class="nav-dropdown">
+        <a href="${item.href}" class="${cls}" aria-haspopup="true">${item.label} <span class="nav-caret" aria-hidden="true">▾</span></a>
+        <div class="nav-submenu">${sub}</div>
+      </div>`;
   }).join("");
 
   const mobileLinks = NAV_ITEMS.map((item) => {
-    const cls = item.id === activeId ? "active" : "";
-    return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
+    const cls = isNavActive(item, activeId) && !item.children ? "active" : "";
+    if (!item.children) return `<a href="${item.href}" class="${cls}">${item.label}</a>`;
+    return item.children.map((c, i) =>
+      `<a href="${c.href}" class="${c.id === activeId ? "active" : ""}${i ? " mobile-sub" : ""}">${i ? c.label : item.label}</a>`
+    ).join("");
   }).join("");
 
   const secondaryMobile = FOOTER_SECONDARY.map((item) => {
@@ -200,7 +246,8 @@ function renderHeader(activeId) {
 
 function renderFooter() {
   const { links, site } = WIS_DATA;
-  const mainNav = NAV_ITEMS.map((item) => `<a href="${item.href}">${item.label}</a>`).join("");
+  const mainNav = NAV_ITEMS.flatMap((item) => [item, ...(item.children || []).filter((c) => c.href !== item.href)])
+    .map((item) => `<a href="${item.href}">${item.label}</a>`).join("");
   const secondaryNav = FOOTER_SECONDARY.map((item) => `<a href="${item.href}">${item.label}</a>`).join("");
   const year = new Date().getFullYear();
 
@@ -467,8 +514,8 @@ function initTeamToggle(root) {
 
 /** Homepage preview — first N members from data.js team roster */
 function renderTeamPreview() {
-  const count = WIS_DATA.teamPreviewCount || 5;
-  const members = getAllTeamMembers().slice(0, count);
+  /* Homepage shows the Leadership group only (first group in data.js team[]) */
+  const members = WIS_DATA.team[0].members;
   return `<div class="team-preview-grid">${members.map((m) => renderPerson(m, false)).join("")}</div>`;
 }
 
