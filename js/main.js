@@ -384,6 +384,87 @@ function renderTeam(showPhotoPlaceholder) {
   }).join("");
 }
 
+/** Compact row for directors (initials avatar until a photo is added) */
+function renderDirector(m) {
+  const avatar = m.image
+    ? `<img src="${m.image}" alt="${m.name}">`
+    : `<span aria-hidden="true">${m.initials}</span>`;
+  return `
+    <li class="director">
+      <div class="director-avatar">${avatar}</div>
+      <div>
+        <div class="director-name">${m.name}</div>
+        <div class="director-role">${m.role}</div>
+      </div>
+    </li>`;
+}
+
+/** Team page: leadership first, then each portfolio (about + VPs, directors behind "View full team") */
+function renderTeamPage() {
+  const [leadership, ...portfolios] = WIS_DATA.team;
+
+  const leaders = `
+    <div class="team-leadership">
+      <h2 class="team-section-title">Leadership</h2>
+      <div class="leader-grid">${leadership.members.map((m) => renderPerson(m, true)).join("")}</div>
+    </div>`;
+
+  const blocks = portfolios.map((g) => {
+    const directors = g.directors || [];
+    return `
+      <article class="portfolio">
+        <div class="portfolio-info">
+          <h3 class="portfolio-name">${g.group}</h3>
+          ${g.about ? `<div class="portfolio-about-label">About</div><p class="portfolio-about">${g.about}</p>` : ""}
+          ${directors.length ? `<div class="portfolio-count">${g.members.length} VPs · ${directors.length} directors</div>` : ""}
+        </div>
+        <div class="portfolio-people">
+          <div class="team-grid">${g.members.map((m) => renderPerson(m, true)).join("")}</div>
+          ${directors.length ? `
+          <div class="portfolio-directors" hidden>
+            <div class="portfolio-directors-label">Directors</div>
+            <ul class="director-list">${directors.map(renderDirector).join("")}</ul>
+          </div>` : ""}
+        </div>
+      </article>`;
+  }).join("");
+
+  return `
+    ${leaders}
+    <div class="team-portfolios">
+      <div class="team-portfolios-head">
+        <div>
+          <h2 class="team-section-title">Our portfolios</h2>
+          <p>Each portfolio is led by its VPs and supported by a team of directors.</p>
+        </div>
+        <button type="button" class="btn-secondary team-toggle" aria-expanded="false">View full team</button>
+      </div>
+      ${blocks}
+      <div class="team-toggle-bottom">
+        <button type="button" class="btn-secondary team-toggle" aria-expanded="false">View full team</button>
+      </div>
+    </div>`;
+}
+
+/** "View full team" buttons show/hide every portfolio's directors */
+function initTeamToggle(root) {
+  const buttons = root.querySelectorAll(".team-toggle");
+  const panels = root.querySelectorAll(".portfolio-directors");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      panels.forEach((p) => { p.hidden = !open; });
+      buttons.forEach((b) => {
+        b.setAttribute("aria-expanded", String(open));
+        b.textContent = open ? "Show VPs only" : "View full team";
+      });
+      if (!open && btn.closest(".team-toggle-bottom")) {
+        root.querySelector(".team-portfolios").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
+}
+
 /** Homepage preview — first N members from data.js team roster */
 function renderTeamPreview() {
   const count = WIS_DATA.teamPreviewCount || 5;

@@ -637,6 +637,11 @@ const WIS_DATA = {
   /* Homepage team preview — first N members shown on index.html (full roster stays in team[]) */
   teamPreviewCount: 5,
 
+  /*
+   * TEAM — Leadership is shown first. Each portfolio shows its VPs ("members")
+   * and an "about" blurb; "directors" appear when visitors click "View full team".
+   * To add a photo: put it in headshots/cropped_headshots/ and add  image: "headshots/cropped_headshots/Name.jpg"
+   */
   team: [
     {
       group: "Leadership",
@@ -648,44 +653,87 @@ const WIS_DATA = {
     },
     {
       group: "Events",
+      about: "Plans and runs WIS socials and events throughout the year, from term socials to larger signature events.",
       members: [
         { name: "Haley Lam", role: "VP of Events", initials: "H.L.", image: "headshots/cropped_headshots/Haley_Lam.jpg" },
         { name: "Thea Farruggio", role: "Co-VP of Events", initials: "T.F.", image: "headshots/cropped_headshots/Thea_Farruggio.jpg" },
       ],
+      directors: [
+        { name: "Alex Adler", role: "Director of Events", initials: "A.A." },
+        { name: "Hannah Truong", role: "Director of Events", initials: "H.T." },
+        { name: "Isabelle Trudeau", role: "Director of Events", initials: "I.T." },
+        { name: "Jessica Zhang", role: "Director of Events", initials: "J.Z." },
+        { name: "Mahi Jamshaid", role: "Director of Events", initials: "M.J." },
+      ],
     },
     {
       group: "Finance",
+      about: "Manages the club's budget and fundraising, and shares financial resources like scholarship and investing guides.",
       members: [
         { name: "Sia Andros", role: "Co-VP Finance", initials: "S.A.", image: "headshots/cropped_headshots/Sia_Andros.jpg" },
         { name: "Elle Coene", role: "Co-VP Finance", initials: "E.C.", image: "headshots/cropped_headshots/Elle_Coene.jpg" },
       ],
+      directors: [
+        { name: "Cheryl Emmanuel", role: "Director of Finance", initials: "C.E." },
+        { name: "Isabella Fuller", role: "Director of Finance", initials: "I.F." },
+        { name: "Paige Kreppner", role: "Director of Finance", initials: "P.K." },
+      ],
     },
     {
       group: "Operations",
+      about: "Keeps WIS running behind the scenes, including the website, the WIS blog, and the WISPod podcast.",
       members: [
         { name: "Audrey Tsang", role: "Co-VP of Operations", initials: "A.T.", image: "headshots/cropped_headshots/Audrey_Tsang.jpg" },
         { name: "Julia Wills", role: "Co-VP of Operations", initials: "J.W.", image: "headshots/cropped_headshots/Julia_Wills.jpg" },
       ],
+      directors: [
+        { name: "Besa Sulemanovski", role: "Director of Operations", initials: "B.S." },
+        { name: "Calla Schad", role: "Director of Operations", initials: "C.S." },
+        { name: "Rui Wang", role: "Director of Operations", initials: "R.W." },
+        { name: "Tracy Li", role: "Director of Operations", initials: "T.L." },
+        { name: "Victoria Legge", role: "Director of Operations", initials: "V.L." },
+      ],
     },
     {
       group: "Marketing",
+      about: "Promotes WIS events and initiatives across social media and campus, and shapes how the club shows up online.",
       members: [
         { name: "Emily Kenoski", role: "Co-VP Marketing", initials: "E.K.", image: "headshots/cropped_headshots/Emily_Kenoski.jpg" },
         { name: "Lucy Pavlovic", role: "Co-VP Marketing", initials: "L.P.", image: "headshots/cropped_headshots/Lucy_Pavlovic.jpg" },
       ],
+      directors: [
+        { name: "Iyanah Suntok", role: "Director of Marketing", initials: "I.S." },
+        { name: "Lauren Pan", role: "Director of Marketing", initials: "L.P." },
+        { name: "Mackenzee Malec", role: "Director of Marketing", initials: "M.M." },
+        { name: "Mia Evans", role: "Director of Marketing", initials: "M.E." },
+      ],
     },
     {
       group: "Development",
+      about: "Supports members' academic and professional growth through study sessions, handbooks, and career programming.",
       members: [
         { name: "Madison Ruddy", role: "Co-VP Development", initials: "M.R.", image: "headshots/cropped_headshots/madison_ruddy.jpg" },
-        { name: "Hailey Liu", role: "Co-VP of Developments", initials: "H.L.", image: "headshots/cropped_headshots/Hailey_Liu.jpg" },
+        { name: "Hailey Liu", role: "Co-VP of Development", initials: "H.L.", image: "headshots/cropped_headshots/Hailey_Liu.jpg" },
+      ],
+      directors: [
+        { name: "Gwendolyn Shin", role: "Director of Development", initials: "G.S." },
+        { name: "Lily Zhou", role: "Director of Development", initials: "L.Z." },
+        { name: "Mikella Morin", role: "Director of Development", initials: "M.M." },
+        { name: "Sophia Felesky", role: "Director of Development", initials: "S.F." },
       ],
     },
     {
       group: "Community Inclusion",
+      about: "Builds an inclusive, welcoming WIS community, including Community Inclusion study sessions and socials.",
       members: [
         { name: "Ashley Oswald", role: "VP Community Inclusion", initials: "A.O.", image: "headshots/cropped_headshots/Ashley_Oswald.jpg" },
-        { name: "Angely Mukeshimana", role: "VP Community Inclusion", initials: "A.M.", image: "headshots/cropped_headshots/Angely_Mukeshimana.jpg" },
+        { name: "Angely Mukeshimana", role: "Co-VP of Community Inclusion", initials: "A.M.", image: "headshots/cropped_headshots/Angely_Mukeshimana.jpg" },
+      ],
+      directors: [
+        { name: "Chizara Onuoha", role: "Director of Community Inclusion", initials: "C.O." },
+        { name: "Geertika Jeyaganesha", role: "Director of Community Inclusion", initials: "G.J." },
+        { name: "Jennifer Liu", role: "Director of Community Inclusion", initials: "J.L." },
+        { name: "Sarah Kolbasnik", role: "Director of Community Inclusion", initials: "S.K." },
       ],
     },
   ],

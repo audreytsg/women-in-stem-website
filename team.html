@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Team | Women in STEM</title>
-<meta name="description" content="Meet the Women in STEM executive team at Western University.">
+<meta name="description" content="Meet the Women in STEM team at Western University: our leadership, portfolios, VPs and directors.">
 <link rel="icon" href="images/logo/classic_logo.jpg" type="image/jpeg">
 <link rel="apple-touch-icon" href="images/logo/classic_logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +38,9 @@
 <script src="js/main.js"></script>
 <script>
   initLayout("team");
-  document.getElementById("team-groups").innerHTML = renderTeam(true);
+  const teamRoot = document.getElementById("team-groups");
+  teamRoot.innerHTML = renderTeamPage();
+  initTeamToggle(teamRoot);
 </script>
 </body>
 </html>
