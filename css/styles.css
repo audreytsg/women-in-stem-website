@@ -575,6 +575,33 @@ section { padding: 72px 0; }
 .director-major { font-size: 0.72rem; color: var(--muted); line-height: 1.35; margin-top: 1px; }
 .person .field { font-family: 'Space Mono', monospace; font-size: 0.74rem; color: #6a5d82; margin-top: 8px; }
 
+/* GROUP PHOTO — homepage "Meet the Team" + top of team.html */
+.team-feature {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 400px);
+  gap: 56px;
+  align-items: center;
+}
+.team-feature-text .section-head { margin-bottom: 28px; }
+.team-photo { margin: 0; }
+.team-photo img {
+  display: block;
+  width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 24px 50px -28px rgba(46, 16, 70, 0.55);
+}
+.team-photo figcaption {
+  margin-top: 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-align: center;
+}
+@media (max-width: 760px) {
+  .team-feature { grid-template-columns: 1fr; gap: 28px; }
+  .team-photo { max-width: 360px; margin: 0 auto; width: 100%; }
+}
+
 /* TEAM PAGE — leadership, portfolios, full-team toggle */
 .team-section-title {
   font-size: clamp(1.6rem, 2.8vw, 2.1rem);

@@ -659,7 +659,12 @@ const WIS_DATA = {
     ],
   },
 
-  /* Homepage "Meet the Team" shows the Leadership group (the first group in team[] below) */
+  /* Group photo shown on the homepage "Meet the Team" section and the top of team.html */
+  teamPhoto: {
+    src: "images/team/wis-exec-team.jpg",
+    alt: "The Women in STEM executive team posing together on a glass staircase",
+    caption: "The 2026–27 WIS executive team",
+  },
 
   /*
    * TEAM — Leadership is shown first. Each portfolio shows its VPs ("members")

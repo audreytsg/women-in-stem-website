@@ -523,6 +523,15 @@ function initTeamToggle(root) {
 }
 
 /** Homepage preview — first N members from data.js team roster */
+/** Group photo (homepage + team page), from WIS_DATA.teamPhoto */
+function renderTeamPhoto() {
+  const p = WIS_DATA.teamPhoto;
+  if (!p) return "";
+  return `
+    <img src="${p.src}" alt="${p.alt}" loading="lazy">
+    ${p.caption ? `<figcaption>${p.caption}</figcaption>` : ""}`;
+}
+
 function renderTeamPreview() {
   /* Homepage shows the Leadership group only (first group in data.js team[]) */
   const members = WIS_DATA.team[0].members;

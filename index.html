@@ -71,18 +71,16 @@
 </section>
 
 <section id="team">
-  <div class="wrap">
-    <div class="section-head-row">
+  <div class="wrap team-feature">
+    <div class="team-feature-text">
       <div class="section-head">
         <div class="eyebrow">Our team</div>
         <h2>Meet the Team</h2>
         <p>Meet the incredible students behind WIS and learn more about the people who bring our club, events, and initiatives to life.</p>
       </div>
-    </div>
-    <div id="team-preview"></div>
-    <div class="section-cta">
       <a class="btn-primary" href="team.html">Meet the Full Team →</a>
     </div>
+    <figure class="team-photo" id="team-photo"></figure>
   </div>
 </section>
 
@@ -137,7 +135,7 @@
   document.getElementById("stats-strip").innerHTML = renderStats();
   document.getElementById("pillars").innerHTML = renderPillars();
   document.getElementById("event-list").innerHTML = renderEvents(3);
-  document.getElementById("team-preview").innerHTML = renderTeamPreview();
+  document.getElementById("team-photo").innerHTML = renderTeamPhoto();
   document.getElementById("involve-grid").innerHTML = renderHomeInvolvePaths();
   document.getElementById("latest-content").innerHTML = renderLatestContentPreview();
 </script>

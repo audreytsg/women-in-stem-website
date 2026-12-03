@@ -17,11 +17,14 @@
 <div id="site-header"></div>
 
 <main id="main">
-<section class="page-hero page-hero--tight">
-  <div class="wrap">
-    <div class="eyebrow">Team</div>
-    <h1>Meet the Team</h1>
-    <p>Meet the incredible students behind WIS and learn more about the people who bring our club, events, and initiatives to life.</p>
+<section class="page-hero">
+  <div class="wrap team-feature">
+    <div class="team-feature-text">
+      <div class="eyebrow">Team</div>
+      <h1>Meet the Team</h1>
+      <p>Meet the incredible students behind WIS and learn more about the people who bring our club, events, and initiatives to life.</p>
+    </div>
+    <figure class="team-photo" id="team-photo"></figure>
   </div>
 </section>
 
@@ -40,6 +43,7 @@
   initLayout("team");
   const teamRoot = document.getElementById("team-groups");
   teamRoot.innerHTML = renderTeamPage();
+  document.getElementById("team-photo").innerHTML = renderTeamPhoto();
   initTeamToggle(teamRoot);
 </script>
 </body>
