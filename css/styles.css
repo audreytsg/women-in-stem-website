@@ -558,6 +558,18 @@ section { padding: 72px 0; }
 
 .person h3 { font-size: 0.88rem; color: var(--purple-deep); line-height: 1.25; }
 .person .role { font-size: 0.74rem; color: var(--purple); font-weight: 600; margin-top: 2px; line-height: 1.3; }
+.person h3 .pronouns { display: block; font-family: 'Inter', sans-serif; font-size: 0.68rem; font-weight: 500; color: var(--muted); margin-top: 1px; }
+.person-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--purple);
+  text-decoration: none;
+}
+.person-linkedin:hover { text-decoration: underline; }
 .person .major { font-size: 0.72rem; color: var(--muted); margin-top: 3px; line-height: 1.35; }
 .nowrap { white-space: nowrap; }
 .director-major { font-size: 0.72rem; color: var(--muted); line-height: 1.35; margin-top: 1px; }
@@ -995,7 +1007,7 @@ footer { padding: 56px 0 0; border-top: 1px solid var(--line); }
 }
 
 /* Team photo placeholder */
-.photo-soon-label {
+.person-photo .photo-soon-label {
   display: block;
   font-family: 'Space Mono', monospace;
   font-size: 0.55rem;
@@ -1012,6 +1024,7 @@ footer { padding: 56px 0 0; border-top: 1px solid var(--line); }
 .person-photo .photo-soon {
   font-size: 1.2rem;
 }
+.person-photo:has(.photo-soon) { flex-direction: column; }
 
 /* Involve cards */
 .involve-grid {
